@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-kaiyaku
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.kaiyakuservicetieseverance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-kaiyaku")
+  (:iri-base "https://itonami.cloud/ns/kaiyaku-service-tie-severance#")
+
+  (class :kaiyaku-service-tie-severance/ServiceTie
+    (:extends [:kotoba/Resource])
+    (:implements [:kaiyaku-service-tie-severance/DomainGovernedArtifact])
+    (:primary-key :kaiyaku-service-tie-severance/tieId)
+    (:required [:kaiyaku-service-tie-severance/tieId :kaiyaku-service-tie-severance/providerName :kaiyaku-service-tie-severance/tieType :kaiyaku-service-tie-severance/monthlyCost :kaiyaku-service-tie-severance/isActive :kaiyaku-service-tie-severance/lastSeenAt :kaiyaku-service-tie-severance/memberId])
+    (:invariant "No live cancellation may proceed without member signature AND Council gate approval; dry-run plans are always permitted.")
+    (:meaning "governance-invariant"))
+
+  (class :kaiyaku-service-tie-severance/SeverancePlan
+    (:extends [:kotoba/Resource])
+    (:implements [:kaiyaku-service-tie-severance/DomainGovernedArtifact])
+    (:primary-key :kaiyaku-service-tie-severance/planId)
+    (:required [:kaiyaku-service-tie-severance/planId :kaiyaku-service-tie-severance/status :kaiyaku-service-tie-severance/riskScore :kaiyaku-service-tie-severance/isDryRun :kaiyaku-service-tie-severance/tieId :kaiyaku-service-tie-severance/issueId])
+    (:invariant "All service tie state transitions must be recorded as edge-primary datoms in the vault ledger before any downstream action.")
+    (:meaning "data-authority"))
+
+  (class :kaiyaku-service-tie-severance/MemberAccount
+    (:extends [:kotoba/Resource])
+    (:implements [:kaiyaku-service-tie-severance/DomainGovernedArtifact])
+    (:primary-key :kaiyaku-service-tie-severance/memberId)
+    (:required [:kaiyaku-service-tie-severance/memberId :kaiyaku-service-tie-severance/displayName :kaiyaku-service-tie-severance/signatureRequired :kaiyaku-service-tie-severance/councilGateStatus :kaiyaku-service-tie-severance/registeredAt])
+    (:invariant "External service interactions must be mediated through the Karakuri lexicon bridge; direct provider API calls are prohibited.")
+    (:meaning "integration-boundary"))
+
+  (class :kaiyaku-service-tie-severance/CancellationProcedure
+    (:extends [:kotoba/Resource])
+    (:implements [:kaiyaku-service-tie-severance/DomainGovernedArtifact])
+    (:primary-key :kaiyaku-service-tie-severance/procedureId)
+    (:required [:kaiyaku-service-tie-severance/procedureId :kaiyaku-service-tie-severance/procedureName :kaiyaku-service-tie-severance/applicableTieType :kaiyaku-service-tie-severance/stepCount :kaiyaku-service-tie-severance/isReversible :kaiyaku-service-tie-severance/planId])
+    (:invariant "Once an AuditReceipt is issued to the vault ledger, its fields are immutable; corrections require a new receipt with a supersession link.")
+    (:meaning "audit-integrity"))
+
+  (class :kaiyaku-service-tie-severance/AuditReceipt
+    (:extends [:kotoba/Resource])
+    (:implements [:kaiyaku-service-tie-severance/DomainGovernedArtifact])
+    (:primary-key :kaiyaku-service-tie-severance/receiptId)
+    (:required [:kaiyaku-service-tie-severance/receiptId :kaiyaku-service-tie-severance/outcome :kaiyaku-service-tie-severance/totalSavings :kaiyaku-service-tie-severance/issuedAt :kaiyaku-service-tie-severance/isVerified :kaiyaku-service-tie-severance/planId])
+    (:invariant "A CapabilityIssue must be checked for expiry and revocation status before any SeverancePlan execution is permitted.")
+    (:meaning "access-control"))
+
+  (class :kaiyaku-service-tie-severance/CapabilityIssue
+    (:extends [:kotoba/Resource])
+    (:implements [:kaiyaku-service-tie-severance/DomainGovernedArtifact])
+    (:primary-key :kaiyaku-service-tie-severance/issueId)
+    (:required [:kaiyaku-service-tie-severance/issueId :kaiyaku-service-tie-severance/issuedTo :kaiyaku-service-tie-severance/scope :kaiyaku-service-tie-severance/expiresAt :kaiyaku-service-tie-severance/isRevoked])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A governed capability token issued to an agent or executor for performing authorized severance operations."))
+
+  (relation :kaiyaku-service-tie-severance/memberHasServiceTie
+    (:from :kaiyaku-service-tie-severance/MemberAccount)
+    (:to :kaiyaku-service-tie-severance/ServiceTie)
+    (:foreign-key :kaiyaku-service-tie-severance/memberId))
+
+  (relation :kaiyaku-service-tie-severance/serviceTieCoveredByPlan
+    (:from :kaiyaku-service-tie-severance/ServiceTie)
+    (:to :kaiyaku-service-tie-severance/SeverancePlan)
+    (:foreign-key :kaiyaku-service-tie-severance/tieId))
+
+  (relation :kaiyaku-service-tie-severance/planUsesProcedure
+    (:from :kaiyaku-service-tie-severance/SeverancePlan)
+    (:to :kaiyaku-service-tie-severance/CancellationProcedure)
+    (:foreign-key :kaiyaku-service-tie-severance/planId))
+
+  (relation :kaiyaku-service-tie-severance/planProducesReceipt
+    (:from :kaiyaku-service-tie-severance/SeverancePlan)
+    (:to :kaiyaku-service-tie-severance/AuditReceipt)
+    (:foreign-key :kaiyaku-service-tie-severance/planId))
+
+  (relation :kaiyaku-service-tie-severance/capabilityAuthorizesPlan
+    (:from :kaiyaku-service-tie-severance/CapabilityIssue)
+    (:to :kaiyaku-service-tie-severance/SeverancePlan)
+    (:foreign-key :kaiyaku-service-tie-severance/issueId))
+
+  (action :kaiyaku-service-tie-severance/identify-unused-ties
+    (:target :kaiyaku-service-tie-severance/ServiceTie)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Scans the member's ledger to identify dormant accounts, unrecognized recurring charges, and unused subscriptions eligible for severance review."))
+
+  (action :kaiyaku-service-tie-severance/generate-dry-run-plan
+    (:target :kaiyaku-service-tie-severance/SeverancePlan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new severance plan in draft status with computed risk scores for the selected service ties, without executing any live cancellation."))
+
+  (action :kaiyaku-service-tie-severance/approve-severance-plan
+    (:target :kaiyaku-service-tie-severance/SeverancePlan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions a draft plan to approved status after member signature verification and Council gate clearance."))
+
+  (action :kaiyaku-service-tie-severance/execute-severance
+    (:target :kaiyaku-service-tie-severance/SeverancePlan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs the approved plan's cancellation procedures against the target service ties, producing an audit receipt upon completion."))
+
+  (action :kaiyaku-service-tie-severance/issue-executor-capability
+    (:target :kaiyaku-service-tie-severance/CapabilityIssue)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issues a time-bounded capability token to an authorized agent for performing scoped severance operations."))
+
+  (action :kaiyaku-service-tie-severance/verify-audit-receipt
+    (:target :kaiyaku-service-tie-severance/AuditReceipt)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Independently verifies the integrity and correctness of an audit receipt against the vault ledger and source datoms."))
+
+)
