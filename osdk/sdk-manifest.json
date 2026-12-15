@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kaiyaku-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiKaiyaku",
+  "ontologySha256": "82f56214aa7e9dd9da0415316606be32d97c6f114ffce6a2834c02e25ed8084e",
+  "ontologyMetadataSha256": "4ad59c2364f7c6808ac9a2ebc4ab725d4bed3dbb38221a2d89a850bcd20b58b7",
+  "sdkTreeSha256": "08de0f34a7a1c57e0cb2535558cd1fbcea4c37a51e21283b9dab9da0353e853f",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "6f7d5b0a5a78f6546a46c6f11defeef1023c861a3f5da1697a4e141ae9ef7fe3"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "40a1c4b4824243c8e9aed3bd67b09b9c8f2a6258e467e87f178251182d113384"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "759d7b7819fc585f7c6034788c0f6a09668a74913b4e365bb3edb1f5bca6bacc"
+    },
+    {
+      "path": "sdk/ontology/actions/approveSeverancePlan.ts",
+      "sha256": "a31f5a0e8d391dab6388b68038e136fe86d5ac775a90927721b92a77b93c110c"
+    },
+    {
+      "path": "sdk/ontology/actions/executeSeverance.ts",
+      "sha256": "b2aeafbb4d8e1343f610b3638f14a31bac3471193ff8f9285804bca7eea859f8"
+    },
+    {
+      "path": "sdk/ontology/actions/generateDryRunPlan.ts",
+      "sha256": "8864222cec0c0ce6a77e5276d1cc07a0027be070314a4edc0df71349775b10e7"
+    },
+    {
+      "path": "sdk/ontology/actions/identifyUnusedTies.ts",
+      "sha256": "c3e42c7b52865185158a8dd481a425f074548bb3f1b8480004c8234fd82ef203"
+    },
+    {
+      "path": "sdk/ontology/actions/issueExecutorCapability.ts",
+      "sha256": "4ca580513628efb9bccc7a5015d694b5d727a50189885a9c468e90f3053d76c5"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyAuditReceipt.ts",
+      "sha256": "1764664f7d2a2def9a6279860488eb8b330d9ece24148d21b8de2ba926ade8e6"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "8142625e002bf9d3ba5402667fba392053da2754586488caace1dd76f73c0f5a"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "c5018f25aa9db6a202392f97b3f5bb42a1eb939ebecc811d655199e5eb651a57"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditReceipt.ts",
+      "sha256": "954e06f1e37080ad1199762b211ac00f1545df12e1fe58c80d404d9bc258d27c"
+    },
+    {
+      "path": "sdk/ontology/objects/CancellationProcedure.ts",
+      "sha256": "a577fa77763230f72c805adf534fd45ddcef10d3eb998fd9ea84f1e93298b39a"
+    },
+    {
+      "path": "sdk/ontology/objects/CapabilityIssue.ts",
+      "sha256": "700ee7277258d98a5309a2936d17e4af91170b748a718e7c8a93ca37509a40f7"
+    },
+    {
+      "path": "sdk/ontology/objects/MemberAccount.ts",
+      "sha256": "8a0640109a20d545d77ca0d4326b80860005312601d39f80dba8f012f2dcac42"
+    },
+    {
+      "path": "sdk/ontology/objects/ServiceTie.ts",
+      "sha256": "9dcd8941e93d7811abdd63eca9ab870d01e55fdeac8b90e7c62b7953a1ef2dbf"
+    },
+    {
+      "path": "sdk/ontology/objects/SeverancePlan.ts",
+      "sha256": "cb850252d20755e9fbae3a79947011a55cf2534385be3dabb30b5c8b4ee8326f"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
