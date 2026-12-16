@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SeverancePlan } from './SeverancePlan.js';
+import type { ServiceTie } from './ServiceTie.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +17,32 @@ import type {
 
 export namespace CancellationProcedure {
   export type PropertyKeys =
-    | 'applicableTieType'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isReversible'
-    | 'planId'
-    | 'procedureId'
-    | 'procedureName'
-    | 'stepCount'
+    | 'maxRetryAttempts'
+    | 'ontologyVerificationState'
+    | 'procedureType'
+    | 'repositoryAnchorId'
+    | 'requiresCouncilGate'
+    | 'requiresMemberSignature'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly plan: $SingleLinkAccessor<SeverancePlan>;
+    readonly serviceTie: $SingleLinkAccessor<ServiceTie>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApplicableTieType'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly applicableTieType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,6 +58,12 @@ export namespace CancellationProcedure {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -68,33 +76,39 @@ export namespace CancellationProcedure {
     /**
      *   property status: active
      *
-     *   display name: 'IsReversible'
+     *   display name: 'MaxRetryAttempts'
      */
-    readonly isReversible: $PropType['boolean'] | undefined;
+    readonly maxRetryAttempts: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlanId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly planId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProcedureId'
+     *   display name: 'ProcedureType'
      */
-    readonly procedureId: $PropType['string'];
+    readonly procedureType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProcedureName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly procedureName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StepCount'
+     *   display name: 'RequiresCouncilGate'
      */
-    readonly stepCount: $PropType['integer'] | undefined;
+    readonly requiresCouncilGate: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RequiresMemberSignature'
+     */
+    readonly requiresMemberSignature: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -128,17 +142,17 @@ export interface CancellationProcedure extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'CancellationProcedure';
-  primaryKeyApiName: 'procedureId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: CancellationProcedure.ObjectSet;
     props: CancellationProcedure.Props;
     linksType: CancellationProcedure.Links;
     strictProps: CancellationProcedure.StrictProps;
-    requiredProps: 'procedureId';
+    requiredProps: 'entityId';
     apiName: 'CancellationProcedure';
-    description: 'A reusable, versioned procedure template for severing a specific type of service tie.';
-    displayName: 'Cancellation Procedure (解約手順)';
+    description: 'A governed procedure record defining the safe steps required to sever a specific service tie, including required member signatures and Council gates.';
+    displayName: 'Cancellation Procedure';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,24 @@ export interface CancellationProcedure extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      plan: $ObjectMetadata.Link<SeverancePlan, false>;
+      serviceTie: $ObjectMetadata.Link<ServiceTie, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'procedureId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ApplicableTieType'
+       *   display name: 'CanonicalTargetId'
        */
-      applicableTieType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,6 +193,12 @@ export interface CancellationProcedure extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -191,33 +211,39 @@ export interface CancellationProcedure extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsReversible'
+       *   display name: 'MaxRetryAttempts'
        */
-      isReversible: $PropertyDef<'boolean', 'nullable', 'single'>;
+      maxRetryAttempts: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlanId'
+       *   display name: 'OntologyVerificationState'
        */
-      planId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProcedureId'
+       *   display name: 'ProcedureType'
        */
-      procedureId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      procedureType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProcedureName'
+       *   display name: 'RepositoryAnchorId'
        */
-      procedureName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StepCount'
+       *   display name: 'RequiresCouncilGate'
        */
-      stepCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      requiresCouncilGate: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RequiresMemberSignature'
+       */
+      requiresMemberSignature: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +259,7 @@ export interface CancellationProcedure extends $ObjectTypeDefinition {
     };
     rid: 'ri.CancellationProcedure';
     status: 'ACTIVE';
-    titleProperty: 'procedureId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +269,7 @@ export const CancellationProcedure = {
   type: 'object',
   apiName: 'CancellationProcedure',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'procedureId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.CancellationProcedure',

@@ -17,24 +17,31 @@ import type {
 
 export namespace AuditReceipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
+    | 'executionTimestamp'
     | 'governanceStatus'
-    | 'issuedAt'
-    | 'isVerified'
-    | 'outcome'
-    | 'planId'
-    | 'receiptId'
-    | 'totalSavings'
+    | 'ontologyVerificationState'
+    | 'receiptDigest'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verificationStatus';
 
   export interface Links {
-    readonly plan: $SingleLinkAccessor<SeverancePlan>;
+    readonly severancePlan: $SingleLinkAccessor<SeverancePlan>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,9 +57,21 @@ export namespace AuditReceipt {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ExecutionTimestamp'
+     */
+    readonly executionTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -62,39 +81,21 @@ export namespace AuditReceipt {
     /**
      *   property status: active
      *
-     *   display name: 'IssuedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly issuedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'ReceiptDigest'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly receiptDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Outcome'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly outcome: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'PlanId'
-     */
-    readonly planId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ReceiptId'
-     */
-    readonly receiptId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'TotalSavings'
-     */
-    readonly totalSavings: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,6 +108,12 @@ export namespace AuditReceipt {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerificationStatus'
+     */
+    readonly verificationStatus: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -128,17 +135,17 @@ export interface AuditReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'AuditReceipt';
-  primaryKeyApiName: 'receiptId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: AuditReceipt.ObjectSet;
     props: AuditReceipt.Props;
     linksType: AuditReceipt.Links;
     strictProps: AuditReceipt.StrictProps;
-    requiredProps: 'receiptId';
+    requiredProps: 'entityId';
     apiName: 'AuditReceipt';
-    description: 'An immutable ledger receipt recording the outcome of a severance execution or audit pass.';
-    displayName: 'Audit Receipt (監査領収書)';
+    description: 'An immutable audit record capturing the outcome of a severance execution, including verification status and tamper-evident digest.';
+    displayName: 'Audit Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +153,24 @@ export interface AuditReceipt extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      plan: $ObjectMetadata.Link<SeverancePlan, false>;
+      severancePlan: $ObjectMetadata.Link<SeverancePlan, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'receiptId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,9 +186,21 @@ export interface AuditReceipt extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ExecutionTimestamp'
+       */
+      executionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,39 +210,21 @@ export interface AuditReceipt extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IssuedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      issuedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'ReceiptDigest'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Outcome'
+       *   display name: 'RepositoryAnchorId'
        */
-      outcome: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'PlanId'
-       */
-      planId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ReceiptId'
-       */
-      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TotalSavings'
-       */
-      totalSavings: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,10 +237,16 @@ export interface AuditReceipt extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerificationStatus'
+       */
+      verificationStatus: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.AuditReceipt';
     status: 'ACTIVE';
-    titleProperty: 'receiptId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +256,7 @@ export const AuditReceipt = {
   type: 'object',
   apiName: 'AuditReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'receiptId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.AuditReceipt',

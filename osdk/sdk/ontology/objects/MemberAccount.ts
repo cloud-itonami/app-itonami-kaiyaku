@@ -2,6 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ServiceTie } from './ServiceTie.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,19 +19,24 @@ import type {
 
 export namespace MemberAccount {
   export type PropertyKeys =
-    | 'councilGateStatus'
+    | 'accountStatus'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'displayName'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'memberId'
-    | 'registeredAt'
-    | 'signatureRequired'
+    | 'ontologyVerificationState'
+    | 'registrationTimestamp'
+    | 'repositoryAnchorId'
+    | 'severanceEligible'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly serviceTies: ServiceTie.ObjectSet;
   }
 
@@ -37,9 +44,15 @@ export namespace MemberAccount {
     /**
      *   property status: active
      *
-     *   display name: 'CouncilGateStatus'
+     *   display name: 'AccountStatus'
      */
-    readonly councilGateStatus: $PropType['string'] | undefined;
+    readonly accountStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,6 +74,12 @@ export namespace MemberAccount {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -73,21 +92,27 @@ export namespace MemberAccount {
     /**
      *   property status: active
      *
-     *   display name: 'MemberId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly memberId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegisteredAt'
+     *   display name: 'RegistrationTimestamp'
      */
-    readonly registeredAt: $PropType['timestamp'] | undefined;
+    readonly registrationTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SignatureRequired'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly signatureRequired: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SeveranceEligible'
+     */
+    readonly severanceEligible: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -121,17 +146,17 @@ export interface MemberAccount extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'MemberAccount';
-  primaryKeyApiName: 'memberId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: MemberAccount.ObjectSet;
     props: MemberAccount.Props;
     linksType: MemberAccount.Links;
     strictProps: MemberAccount.StrictProps;
-    requiredProps: 'memberId';
+    requiredProps: 'entityId';
     apiName: 'MemberAccount';
-    description: 'The Tamaki organism member whose own-account service ties are subject to severance governance.';
-    displayName: 'Member Account (会員)';
+    description: "A member's own-account identity record within the organism, serving as the root entity for all service-tie discovery and severance operations.";
+    displayName: 'Member Account';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,24 +164,32 @@ export interface MemberAccount extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       serviceTies: $ObjectMetadata.Link<ServiceTie, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'memberId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CouncilGateStatus'
+       *   display name: 'AccountStatus'
        */
-      councilGateStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      accountStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,6 +211,12 @@ export interface MemberAccount extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -190,21 +229,27 @@ export interface MemberAccount extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MemberId'
+       *   display name: 'OntologyVerificationState'
        */
-      memberId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegisteredAt'
+       *   display name: 'RegistrationTimestamp'
        */
-      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      registrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SignatureRequired'
+       *   display name: 'RepositoryAnchorId'
        */
-      signatureRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SeveranceEligible'
+       */
+      severanceEligible: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,7 +265,7 @@ export interface MemberAccount extends $ObjectTypeDefinition {
     };
     rid: 'ri.MemberAccount';
     status: 'ACTIVE';
-    titleProperty: 'memberId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +275,7 @@ export const MemberAccount = {
   type: 'object',
   apiName: 'MemberAccount',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'memberId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.MemberAccount',

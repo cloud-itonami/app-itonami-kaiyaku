@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace identifyUnusedTies {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,6 +28,12 @@ export namespace identifyUnusedTies {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -35,23 +47,17 @@ export namespace identifyUnusedTies {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    isUnused: {
+      displayName: 'IsUnused';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    lastSeenAt: {
-      displayName: 'LastSeenAt';
+    lastActivityTimestamp: {
+      displayName: 'LastActivityTimestamp';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
-    };
-    memberId: {
-      displayName: 'MemberId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
     };
     monthlyCost: {
       displayName: 'MonthlyCost';
@@ -59,14 +65,20 @@ export namespace identifyUnusedTies {
       nullable: false;
       type: 'double';
     };
-    providerName: {
-      displayName: 'ProviderName';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    tieId: {
-      displayName: 'TieId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    serviceProvider: {
+      displayName: 'ServiceProvider';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,28 +104,32 @@ export namespace identifyUnusedTies {
   };
 
   /**
-   * Scans the member's ledger to identify dormant accounts, unrecognized recurring charges, and unused subscriptions eligible for severance review.
+   * Scans a member's service ties and flags those determined to be unused or redundant based on activity analysis and cost-benefit evaluation.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isUnused?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly lastSeenAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly memberId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly lastActivityTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly monthlyCost: ActionParam.PrimitiveType<'double'>;
 
-    readonly providerName: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly tieId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly serviceProvider: ActionParam.PrimitiveType<'string'>;
 
     readonly tieType: ActionParam.PrimitiveType<'string'>;
 
@@ -125,7 +141,7 @@ export namespace identifyUnusedTies {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Scans the member's ledger to identify dormant accounts, unrecognized recurring charges, and unused subscriptions eligible for severance review.
+     * Scans a member's service ties and flags those determined to be unused or redundant based on activity analysis and cost-benefit evaluation.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: identifyUnusedTies.Params,
@@ -140,22 +156,24 @@ export namespace identifyUnusedTies {
 }
 
 /**
- * Scans the member's ledger to identify dormant accounts, unrecognized recurring charges, and unused subscriptions eligible for severance review.
+ * Scans a member's service ties and flags those determined to be unused or redundant based on activity analysis and cost-benefit evaluation.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastSeenAt]
- * @param {ActionParam.PrimitiveType<"string">} [memberId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isUnused]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastActivityTimestamp]
  * @param {ActionParam.PrimitiveType<"double">} monthlyCost
- * @param {ActionParam.PrimitiveType<"string">} providerName
- * @param {ActionParam.PrimitiveType<"string">} tieId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} serviceProvider
  * @param {ActionParam.PrimitiveType<"string">} tieType
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +181,7 @@ export namespace identifyUnusedTies {
 export interface identifyUnusedTies extends ActionDefinition<identifyUnusedTies.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'identifyUnusedTies';
-    description: "Scans the member's ledger to identify dormant accounts, unrecognized recurring charges, and unused subscriptions eligible for severance review.";
+    description: "Scans a member's service ties and flags those determined to be unused or redundant based on activity analysis and cost-benefit evaluation.";
     displayName: 'Identify Unused Ties';
     modifiedEntities: {
       ServiceTie: {

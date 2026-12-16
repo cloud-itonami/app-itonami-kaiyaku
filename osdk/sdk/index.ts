@@ -15,7 +15,9 @@ export {
   AuditReceipt,
   CancellationProcedure,
   CapabilityIssue,
+  RepositoryAnchor,
   MemberAccount,
+  SekaiShushuDomain,
   ServiceTie,
   SeverancePlan,
 } from './ontology/objects.js';

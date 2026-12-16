@@ -3,6 +3,7 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { MemberAccount } from './MemberAccount.js';
 import type { SeverancePlan } from './SeverancePlan.js';
+import type { CancellationProcedure } from './CancellationProcedure.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,26 +19,35 @@ import type {
 
 export namespace ServiceTie {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'lastSeenAt'
-    | 'memberId'
+    | 'isUnused'
+    | 'lastActivityTimestamp'
     | 'monthlyCost'
-    | 'providerName'
-    | 'tieId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'serviceProvider'
     | 'tieType'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly coveringPlans: SeverancePlan.ObjectSet;
+    readonly cancellationProcedures: CancellationProcedure.ObjectSet;
     readonly memberAccount: $SingleLinkAccessor<MemberAccount>;
+    readonly severancePlan: $SingleLinkAccessor<SeverancePlan>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,6 +63,12 @@ export namespace ServiceTie {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -65,21 +81,15 @@ export namespace ServiceTie {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IsUnused'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isUnused: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastSeenAt'
+     *   display name: 'LastActivityTimestamp'
      */
-    readonly lastSeenAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'MemberId'
-     */
-    readonly memberId: $PropType['string'] | undefined;
+    readonly lastActivityTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -89,15 +99,21 @@ export namespace ServiceTie {
     /**
      *   property status: active
      *
-     *   display name: 'ProviderName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly providerName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TieId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly tieId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ServiceProvider'
+     */
+    readonly serviceProvider: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,17 +153,17 @@ export interface ServiceTie extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ServiceTie';
-  primaryKeyApiName: 'tieId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ServiceTie.ObjectSet;
     props: ServiceTie.Props;
     linksType: ServiceTie.Links;
     strictProps: ServiceTie.StrictProps;
-    requiredProps: 'tieId';
+    requiredProps: 'entityId';
     apiName: 'ServiceTie';
-    description: "A registered edge-primary ledger entry representing a member's active or dormant connection to an external service provider.";
-    displayName: 'Service Tie (縁)';
+    description: 'An edge-primary ledger record representing a specific service relationship (subscription, dormant account, card billing, SSO/payment dependency) between a member and an external se';
+    displayName: 'Service Tie';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,19 +171,26 @@ export interface ServiceTie extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveringPlans: $ObjectMetadata.Link<SeverancePlan, true>;
+      cancellationProcedures: $ObjectMetadata.Link<CancellationProcedure, true>;
       memberAccount: $ObjectMetadata.Link<MemberAccount, false>;
+      severancePlan: $ObjectMetadata.Link<SeverancePlan, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'tieId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,6 +206,12 @@ export interface ServiceTie extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -195,21 +224,15 @@ export interface ServiceTie extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IsUnused'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isUnused: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastSeenAt'
+       *   display name: 'LastActivityTimestamp'
        */
-      lastSeenAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'MemberId'
-       */
-      memberId: $PropertyDef<'string', 'nullable', 'single'>;
+      lastActivityTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,15 +242,21 @@ export interface ServiceTie extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProviderName'
+       *   display name: 'OntologyVerificationState'
        */
-      providerName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TieId'
+       *   display name: 'RepositoryAnchorId'
        */
-      tieId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ServiceProvider'
+       */
+      serviceProvider: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -249,7 +278,7 @@ export interface ServiceTie extends $ObjectTypeDefinition {
     };
     rid: 'ri.ServiceTie';
     status: 'ACTIVE';
-    titleProperty: 'tieId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -259,7 +288,7 @@ export const ServiceTie = {
   type: 'object',
   apiName: 'ServiceTie',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'tieId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ServiceTie',
