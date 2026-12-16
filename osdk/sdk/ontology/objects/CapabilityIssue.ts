@@ -17,15 +17,18 @@ import type {
 
 export namespace CapabilityIssue {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'capabilityScope'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'expiresAt'
+    | 'expiryTimestamp'
     | 'governanceStatus'
-    | 'isRevoked'
-    | 'issuedTo'
-    | 'issueId'
-    | 'scope'
+    | 'isActive'
+    | 'issuedTimestamp'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -34,6 +37,18 @@ export namespace CapabilityIssue {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CapabilityScope'
+     */
+    readonly capabilityScope: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -49,15 +64,21 @@ export namespace CapabilityIssue {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ExpiresAt'
+     *   display name: 'ExpiryTimestamp'
      */
-    readonly expiresAt: $PropType['timestamp'] | undefined;
+    readonly expiryTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -67,27 +88,27 @@ export namespace CapabilityIssue {
     /**
      *   property status: active
      *
-     *   display name: 'IsRevoked'
+     *   display name: 'IsActive'
      */
-    readonly isRevoked: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IssuedTo'
+     *   display name: 'IssuedTimestamp'
      */
-    readonly issuedTo: $PropType['string'] | undefined;
+    readonly issuedTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IssueId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly issueId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Scope'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly scope: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,17 +142,17 @@ export interface CapabilityIssue extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'CapabilityIssue';
-  primaryKeyApiName: 'issueId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: CapabilityIssue.ObjectSet;
     props: CapabilityIssue.Props;
     linksType: CapabilityIssue.Links;
     strictProps: CapabilityIssue.StrictProps;
-    requiredProps: 'issueId';
+    requiredProps: 'entityId';
     apiName: 'CapabilityIssue';
-    description: 'A governed capability token issued to an agent or executor for performing authorized severance operations.';
-    displayName: 'Capability Issue (能力発行)';
+    description: 'A record of a capability issued to an executor agent, governing what actions the agent is authorized to perform within the organism.';
+    displayName: 'Capability Issue';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,18 +160,30 @@ export interface CapabilityIssue extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       authorizedPlans: $ObjectMetadata.Link<SeverancePlan, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'issueId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CapabilityScope'
+       */
+      capabilityScope: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -166,15 +199,21 @@ export interface CapabilityIssue extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ExpiresAt'
+       *   display name: 'ExpiryTimestamp'
        */
-      expiresAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      expiryTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,27 +223,27 @@ export interface CapabilityIssue extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsRevoked'
+       *   display name: 'IsActive'
        */
-      isRevoked: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IssuedTo'
+       *   display name: 'IssuedTimestamp'
        */
-      issuedTo: $PropertyDef<'string', 'nullable', 'single'>;
+      issuedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IssueId'
+       *   display name: 'OntologyVerificationState'
        */
-      issueId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Scope'
+       *   display name: 'RepositoryAnchorId'
        */
-      scope: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,7 +259,7 @@ export interface CapabilityIssue extends $ObjectTypeDefinition {
     };
     rid: 'ri.CapabilityIssue';
     status: 'ACTIVE';
-    titleProperty: 'issueId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +269,7 @@ export const CapabilityIssue = {
   type: 'object',
   apiName: 'CapabilityIssue',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'issueId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.CapabilityIssue',

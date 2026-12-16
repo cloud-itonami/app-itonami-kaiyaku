@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace verifyAuditReceipt {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -23,11 +29,23 @@ export namespace verifyAuditReceipt {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    executionTimestamp: {
+      displayName: 'ExecutionTimestamp';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -35,41 +53,23 @@ export namespace verifyAuditReceipt {
       nullable: false;
       type: 'string';
     };
-    issuedAt: {
-      displayName: 'IssuedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    isVerified: {
-      displayName: 'IsVerified';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    outcome: {
-      displayName: 'Outcome';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    planId: {
-      displayName: 'PlanId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    receiptId: {
-      displayName: 'ReceiptId';
+    receiptDigest: {
+      displayName: 'ReceiptDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    totalSavings: {
-      displayName: 'TotalSavings';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -83,41 +83,49 @@ export namespace verifyAuditReceipt {
       nullable: false;
       type: 'string';
     };
+    verificationStatus: {
+      displayName: 'VerificationStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
   };
 
   /**
-   * Independently verifies the integrity and correctness of an audit receipt against the vault ledger and source datoms.
+   * Validates the tamper-evident digest of an audit receipt to confirm the integrity of the severance execution record.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
+
+    readonly executionTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly issuedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly receiptDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly outcome: ActionParam.PrimitiveType<'string'>;
-
-    readonly planId?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly receiptId: ActionParam.PrimitiveType<'string'>;
-
-    readonly totalSavings: ActionParam.PrimitiveType<'double'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly verificationStatus: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Independently verifies the integrity and correctness of an audit receipt against the vault ledger and source datoms.
+     * Validates the tamper-evident digest of an audit receipt to confirm the integrity of the severance execution record.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: verifyAuditReceipt.Params,
@@ -132,29 +140,30 @@ export namespace verifyAuditReceipt {
 }
 
 /**
- * Independently verifies the integrity and correctness of an audit receipt against the vault ledger and source datoms.
+ * Validates the tamper-evident digest of an audit receipt to confirm the integrity of the severance execution record.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"timestamp">} executionTimestamp
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} issuedAt
- * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
- * @param {ActionParam.PrimitiveType<"string">} outcome
- * @param {ActionParam.PrimitiveType<"string">} [planId]
- * @param {ActionParam.PrimitiveType<"string">} receiptId
- * @param {ActionParam.PrimitiveType<"double">} totalSavings
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} receiptDigest
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"string">} verificationStatus
  */
 export interface verifyAuditReceipt extends ActionDefinition<verifyAuditReceipt.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'verifyAuditReceipt';
-    description: 'Independently verifies the integrity and correctness of an audit receipt against the vault ledger and source datoms.';
+    description: 'Validates the tamper-evident digest of an audit receipt to confirm the integrity of the severance execution record.';
     displayName: 'Verify Audit Receipt';
     modifiedEntities: {
       AuditReceipt: {

@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,75 +34,144 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-kaiyaku under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-export const objServiceTie = defineObject({
-  apiName: "ServiceTie",
-  displayName: "Service Tie (縁)",
-  pluralDisplayName: "Service Tie (縁)s",
-  description: "A registered edge-primary ledger entry representing a member's active or dormant connection to an external service provider.",
-  primaryKeyPropertyApiName: "tieId",
-  titlePropertyApiName: "tieId",
+export const objMemberAccount = defineObject({
+  apiName: "MemberAccount",
+  displayName: "Member Account",
+  pluralDisplayName: "Member Accounts",
+  description: "A member's own-account identity record within the organism, serving as the root entity for all service-tie discovery and severance operations.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    tieId: str(),
-    providerName: str(),
+    entityId: str(),
+    displayName: str(),
+    registrationTimestamp: ts(),
+    accountStatus: str(),
+    severanceEligible: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objServiceTie = defineObject({
+  apiName: "ServiceTie",
+  displayName: "Service Tie",
+  pluralDisplayName: "Service Ties",
+  description: "An edge-primary ledger record representing a specific service relationship (subscription, dormant account, card billing, SSO/payment dependency) between a member and an external se",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    serviceProvider: str(),
     tieType: str(),
     monthlyCost: dbl(),
-    isActive: bool(),
-    lastSeenAt: ts(),
-    memberId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    lastActivityTimestamp: ts(),
+    isUnused: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -107,46 +179,25 @@ export const objServiceTie = defineObject({
 
 export const objSeverancePlan = defineObject({
   apiName: "SeverancePlan",
-  displayName: "Severance Plan (縁切り計画)",
-  pluralDisplayName: "Severance Plan (縁切り計画)s",
-  description: "A dry-run execution plan prepared for member approval before any live cancellation is attempted.",
-  primaryKeyPropertyApiName: "planId",
-  titlePropertyApiName: "planId",
+  displayName: "Severance Plan",
+  pluralDisplayName: "Severance Plans",
+  description: "A dry-run plan identifying which service ties are candidates for severance, prepared for member approval before any live cancellation occurs.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    planId: str(),
-    status: str(),
-    riskScore: int(),
-    isDryRun: bool(),
-    tieId: str(),
-    issueId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objMemberAccount = defineObject({
-  apiName: "MemberAccount",
-  displayName: "Member Account (会員)",
-  pluralDisplayName: "Member Account (会員)s",
-  description: "The Tamaki organism member whose own-account service ties are subject to severance governance.",
-  primaryKeyPropertyApiName: "memberId",
-  titlePropertyApiName: "memberId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    memberId: str(),
-    displayName: str(),
-    signatureRequired: bool(),
-    councilGateStatus: str(),
-    registeredAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    planStatus: str(),
+    candidateTieCount: int(),
+    estimatedSavings: dbl(),
+    generatedTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -154,23 +205,25 @@ export const objMemberAccount = defineObject({
 
 export const objCancellationProcedure = defineObject({
   apiName: "CancellationProcedure",
-  displayName: "Cancellation Procedure (解約手順)",
-  pluralDisplayName: "Cancellation Procedure (解約手順)s",
-  description: "A reusable, versioned procedure template for severing a specific type of service tie.",
-  primaryKeyPropertyApiName: "procedureId",
-  titlePropertyApiName: "procedureId",
+  displayName: "Cancellation Procedure",
+  pluralDisplayName: "Cancellation Procedures",
+  description: "A governed procedure record defining the safe steps required to sever a specific service tie, including required member signatures and Council gates.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    procedureId: str(),
-    procedureName: str(),
-    applicableTieType: str(),
-    stepCount: int(),
-    isReversible: bool(),
-    planId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    procedureType: str(),
+    requiresMemberSignature: bool(),
+    requiresCouncilGate: bool(),
+    maxRetryAttempts: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -178,23 +231,24 @@ export const objCancellationProcedure = defineObject({
 
 export const objAuditReceipt = defineObject({
   apiName: "AuditReceipt",
-  displayName: "Audit Receipt (監査領収書)",
-  pluralDisplayName: "Audit Receipt (監査領収書)s",
-  description: "An immutable ledger receipt recording the outcome of a severance execution or audit pass.",
-  primaryKeyPropertyApiName: "receiptId",
-  titlePropertyApiName: "receiptId",
+  displayName: "Audit Receipt",
+  pluralDisplayName: "Audit Receipts",
+  description: "An immutable audit record capturing the outcome of a severance execution, including verification status and tamper-evident digest.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    receiptId: str(),
-    outcome: str(),
-    totalSavings: dbl(),
-    issuedAt: ts(),
-    isVerified: bool(),
-    planId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    verificationStatus: str(),
+    executionTimestamp: ts(),
+    receiptDigest: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -202,22 +256,25 @@ export const objAuditReceipt = defineObject({
 
 export const objCapabilityIssue = defineObject({
   apiName: "CapabilityIssue",
-  displayName: "Capability Issue (能力発行)",
-  pluralDisplayName: "Capability Issue (能力発行)s",
-  description: "A governed capability token issued to an agent or executor for performing authorized severance operations.",
-  primaryKeyPropertyApiName: "issueId",
-  titlePropertyApiName: "issueId",
+  displayName: "Capability Issue",
+  pluralDisplayName: "Capability Issues",
+  description: "A record of a capability issued to an executor agent, governing what actions the agent is authorized to perform within the organism.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    issueId: str(),
-    issuedTo: str(),
-    scope: str(),
-    expiresAt: ts(),
-    isRevoked: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    capabilityScope: str(),
+    issuedTimestamp: ts(),
+    expiryTimestamp: ts(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -243,22 +300,45 @@ export const linkMemberHasServiceTie = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "memberId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkServiceTieCoveredByPlan = defineLink({
-  apiName: "serviceTieCoveredByPlan",
+export const linkSeverancePlanCoversServiceTie = defineLink({
+  apiName: "severancePlanCoversServiceTie",
   one: {
-    object: objServiceTie,
+    object: objSeverancePlan,
     metadata: {
-      apiName: "coveringPlans",
-      displayName: "coveringPlans",
-      pluralDisplayName: "coveringPlans",
+      apiName: "coveredTies",
+      displayName: "coveredTies",
+      pluralDisplayName: "coveredTies",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objSeverancePlan,
+    object: objServiceTie,
+    metadata: {
+      apiName: "severancePlan",
+      displayName: "severancePlan",
+      pluralDisplayName: "severancePlan",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkServiceTieHasCancellationProcedure = defineLink({
+  apiName: "serviceTieHasCancellationProcedure",
+  one: {
+    object: objServiceTie,
+    metadata: {
+      apiName: "cancellationProcedures",
+      displayName: "cancellationProcedures",
+      pluralDisplayName: "cancellationProcedures",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCancellationProcedure,
     metadata: {
       apiName: "serviceTie",
       displayName: "serviceTie",
@@ -266,57 +346,34 @@ export const linkServiceTieCoveredByPlan = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "tieId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkPlanUsesProcedure = defineLink({
-  apiName: "planUsesProcedure",
+export const linkSeverancePlanProducesAuditReceipt = defineLink({
+  apiName: "severancePlanProducesAuditReceipt",
   one: {
     object: objSeverancePlan,
     metadata: {
-      apiName: "procedures",
-      displayName: "procedures",
-      pluralDisplayName: "procedures",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objCancellationProcedure,
-    metadata: {
-      apiName: "plan",
-      displayName: "plan",
-      pluralDisplayName: "plan",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "planId",
-});
-
-export const linkPlanProducesReceipt = defineLink({
-  apiName: "planProducesReceipt",
-  one: {
-    object: objSeverancePlan,
-    metadata: {
-      apiName: "receipts",
-      displayName: "receipts",
-      pluralDisplayName: "receipts",
+      apiName: "auditReceipts",
+      displayName: "auditReceipts",
+      pluralDisplayName: "auditReceipts",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objAuditReceipt,
     metadata: {
-      apiName: "plan",
-      displayName: "plan",
-      pluralDisplayName: "plan",
+      apiName: "severancePlan",
+      displayName: "severancePlan",
+      pluralDisplayName: "severancePlan",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "planId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkCapabilityAuthorizesPlan = defineLink({
-  apiName: "capabilityAuthorizesPlan",
+export const linkCapabilityIssueAuthorizesSeverancePlan = defineLink({
+  apiName: "capabilityIssueAuthorizesSeverancePlan",
   one: {
     object: objCapabilityIssue,
     metadata: {
@@ -335,20 +392,66 @@ export const linkCapabilityAuthorizesPlan = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "issueId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const actionIdentifyUnusedTies = defineCreateObjectAction({
-  objectType: objServiceTie,
-  apiName: "identify-unused-ties",
-  displayName: "Identify Unused Ties",
-  description: "Scans the member's ledger to identify dormant accounts, unrecognized recurring charges, and unused subscriptions eligible for severance review.",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "kaiyakuServiceTieSeveranceToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "kaiyakuServiceTieSeveranceGovernedRecords",
+      displayName: "kaiyakuServiceTieSeveranceGovernedRecords",
+      pluralDisplayName: "kaiyakuServiceTieSeveranceGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMemberAccount,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "kaiyakuServiceTieSeveranceToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "kaiyakuServiceTieSeveranceDomainItems",
+      displayName: "kaiyakuServiceTieSeveranceDomainItems",
+      pluralDisplayName: "kaiyakuServiceTieSeveranceDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMemberAccount,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionGenerateDryRunPlan = defineCreateObjectAction({
+  objectType: objSeverancePlan,
+  apiName: "generate-dry-run-plan",
+  displayName: "Generate Dry-Run Plan",
+  description: "Analyzes a member's service ties and produces a dry-run severance plan identifying unused or redundant ties without executing any live cancellation.",
   status: "active",
   parameterConfiguration: {
-    tieId: reqStr(),
-    providerName: reqStr(),
-    tieType: reqStr(),
-    monthlyCost: reqDbl(),
+    entityId: reqStr(),
+    planStatus: reqStr(),
+    candidateTieCount: reqInt(),
+    estimatedSavings: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -357,17 +460,17 @@ export const actionIdentifyUnusedTies = defineCreateObjectAction({
   },
 });
 
-export const actionGenerateDryRunPlan = defineCreateObjectAction({
-  objectType: objSeverancePlan,
-  apiName: "generate-dry-run-plan",
-  displayName: "Generate Dry-Run Plan",
-  description: "Creates a new severance plan in draft status with computed risk scores for the selected service ties, without executing any live cancellation.",
+export const actionIdentifyUnusedTies = defineCreateObjectAction({
+  objectType: objServiceTie,
+  apiName: "identify-unused-ties",
+  displayName: "Identify Unused Ties",
+  description: "Scans a member's service ties and flags those determined to be unused or redundant based on activity analysis and cost-benefit evaluation.",
   status: "active",
   parameterConfiguration: {
-    planId: reqStr(),
-    status: reqStr(),
-    riskScore: reqInt(),
-    isDryRun: reqBool(),
+    entityId: reqStr(),
+    serviceProvider: reqStr(),
+    tieType: reqStr(),
+    monthlyCost: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -380,13 +483,13 @@ export const actionApproveSeverancePlan = defineCreateObjectAction({
   objectType: objSeverancePlan,
   apiName: "approve-severance-plan",
   displayName: "Approve Severance Plan",
-  description: "Transitions a draft plan to approved status after member signature verification and Council gate clearance.",
+  description: "Records member approval of a severance plan, transitioning its status from pending-approval to approved and enabling execution eligibility.",
   status: "active",
   parameterConfiguration: {
-    planId: reqStr(),
-    status: reqStr(),
-    riskScore: reqInt(),
-    isDryRun: reqBool(),
+    entityId: reqStr(),
+    planStatus: reqStr(),
+    candidateTieCount: reqInt(),
+    estimatedSavings: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -399,32 +502,13 @@ export const actionExecuteSeverance = defineCreateObjectAction({
   objectType: objSeverancePlan,
   apiName: "execute-severance",
   displayName: "Execute Severance",
-  description: "Runs the approved plan's cancellation procedures against the target service ties, producing an audit receipt upon completion.",
+  description: "Initiates the governed severance execution for an approved plan, enforcing member signature and Council gate requirements before any live cancellation.",
   status: "active",
   parameterConfiguration: {
-    planId: reqStr(),
-    status: reqStr(),
-    riskScore: reqInt(),
-    isDryRun: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionIssueExecutorCapability = defineCreateObjectAction({
-  objectType: objCapabilityIssue,
-  apiName: "issue-executor-capability",
-  displayName: "Issue Executor Capability",
-  description: "Issues a time-bounded capability token to an authorized agent for performing scoped severance operations.",
-  status: "active",
-  parameterConfiguration: {
-    issueId: reqStr(),
-    issuedTo: reqStr(),
-    scope: reqStr(),
-    expiresAt: reqTs(),
+    entityId: reqStr(),
+    planStatus: reqStr(),
+    candidateTieCount: reqInt(),
+    estimatedSavings: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -437,13 +521,32 @@ export const actionVerifyAuditReceipt = defineCreateObjectAction({
   objectType: objAuditReceipt,
   apiName: "verify-audit-receipt",
   displayName: "Verify Audit Receipt",
-  description: "Independently verifies the integrity and correctness of an audit receipt against the vault ledger and source datoms.",
+  description: "Validates the tamper-evident digest of an audit receipt to confirm the integrity of the severance execution record.",
   status: "active",
   parameterConfiguration: {
-    receiptId: reqStr(),
-    outcome: reqStr(),
-    totalSavings: reqDbl(),
-    issuedAt: reqTs(),
+    entityId: reqStr(),
+    verificationStatus: reqStr(),
+    executionTimestamp: reqTs(),
+    receiptDigest: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionIssueExecutorCapability = defineCreateObjectAction({
+  objectType: objCapabilityIssue,
+  apiName: "issue-executor-capability",
+  displayName: "Issue Executor Capability",
+  description: "Issues a scoped capability to an executor agent, defining whether it may perform read-only analysis, dry-run planning, or full execution.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    capabilityScope: reqStr(),
+    issuedTimestamp: reqTs(),
+    expiryTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

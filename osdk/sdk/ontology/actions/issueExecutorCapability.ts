@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace issueExecutorCapability {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    capabilityScope: {
+      displayName: 'CapabilityScope';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -23,14 +35,20 @@ export namespace issueExecutorCapability {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    expiresAt: {
-      displayName: 'ExpiresAt';
+    expiryTimestamp: {
+      displayName: 'ExpiryTimestamp';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
@@ -41,28 +59,28 @@ export namespace issueExecutorCapability {
       nullable: false;
       type: 'string';
     };
-    isRevoked: {
-      displayName: 'IsRevoked';
+    isActive: {
+      displayName: 'IsActive';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    issuedTo: {
-      displayName: 'IssuedTo';
+    issuedTimestamp: {
+      displayName: 'IssuedTimestamp';
       multiplicity: false;
       nullable: false;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
-    issueId: {
-      displayName: 'IssueId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    scope: {
-      displayName: 'Scope';
-      multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,26 +98,32 @@ export namespace issueExecutorCapability {
   };
 
   /**
-   * Issues a time-bounded capability token to an authorized agent for performing scoped severance operations.
+   * Issues a scoped capability to an executor agent, defining whether it may perform read-only analysis, dry-run planning, or full execution.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly capabilityScope: ActionParam.PrimitiveType<'string'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly expiresAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly expiryTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isRevoked?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly issuedTo: ActionParam.PrimitiveType<'string'>;
+    readonly issuedTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly issueId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly scope: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace issueExecutorCapability {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Issues a time-bounded capability token to an authorized agent for performing scoped severance operations.
+     * Issues a scoped capability to an executor agent, defining whether it may perform read-only analysis, dry-run planning, or full execution.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: issueExecutorCapability.Params,
@@ -124,28 +148,31 @@ export namespace issueExecutorCapability {
 }
 
 /**
- * Issues a time-bounded capability token to an authorized agent for performing scoped severance operations.
+ * Issues a scoped capability to an executor agent, defining whether it may perform read-only analysis, dry-run planning, or full execution.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} capabilityScope
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} expiresAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} expiryTimestamp
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isRevoked]
- * @param {ActionParam.PrimitiveType<"string">} issuedTo
- * @param {ActionParam.PrimitiveType<"string">} issueId
- * @param {ActionParam.PrimitiveType<"string">} scope
+ * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"timestamp">} issuedTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface issueExecutorCapability extends ActionDefinition<issueExecutorCapability.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'issueExecutorCapability';
-    description: 'Issues a time-bounded capability token to an authorized agent for performing scoped severance operations.';
+    description: 'Issues a scoped capability to an executor agent, defining whether it may perform read-only analysis, dry-run planning, or full execution.';
     displayName: 'Issue Executor Capability';
     modifiedEntities: {
       CapabilityIssue: {

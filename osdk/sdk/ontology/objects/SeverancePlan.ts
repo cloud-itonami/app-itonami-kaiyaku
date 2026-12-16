@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ServiceTie } from './ServiceTie.js';
-import type { CancellationProcedure } from './CancellationProcedure.js';
 import type { AuditReceipt } from './AuditReceipt.js';
 import type { CapabilityIssue } from './CapabilityIssue.js';
 import type {
@@ -20,27 +19,40 @@ import type {
 
 export namespace SeverancePlan {
   export type PropertyKeys =
+    | 'candidateTieCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
+    | 'estimatedSavings'
     | 'executionMode'
+    | 'generatedTimestamp'
     | 'governanceStatus'
-    | 'isDryRun'
-    | 'issueId'
-    | 'planId'
-    | 'riskScore'
-    | 'status'
-    | 'tieId'
+    | 'ontologyVerificationState'
+    | 'planStatus'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly auditReceipts: AuditReceipt.ObjectSet;
     readonly capabilityIssue: $SingleLinkAccessor<CapabilityIssue>;
-    readonly procedures: CancellationProcedure.ObjectSet;
-    readonly receipts: AuditReceipt.ObjectSet;
-    readonly serviceTie: $SingleLinkAccessor<ServiceTie>;
+    readonly coveredTies: ServiceTie.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CandidateTieCount'
+     */
+    readonly candidateTieCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,9 +68,27 @@ export namespace SeverancePlan {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'EstimatedSavings'
+     */
+    readonly estimatedSavings: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GeneratedTimestamp'
+     */
+    readonly generatedTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -68,39 +98,21 @@ export namespace SeverancePlan {
     /**
      *   property status: active
      *
-     *   display name: 'IsDryRun'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isDryRun: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IssueId'
+     *   display name: 'PlanStatus'
      */
-    readonly issueId: $PropType['string'] | undefined;
+    readonly planStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlanId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly planId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'RiskScore'
-     */
-    readonly riskScore: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Status'
-     */
-    readonly status: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TieId'
-     */
-    readonly tieId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -134,17 +146,17 @@ export interface SeverancePlan extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SeverancePlan';
-  primaryKeyApiName: 'planId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SeverancePlan.ObjectSet;
     props: SeverancePlan.Props;
     linksType: SeverancePlan.Links;
     strictProps: SeverancePlan.StrictProps;
-    requiredProps: 'planId';
+    requiredProps: 'entityId';
     apiName: 'SeverancePlan';
-    description: 'A dry-run execution plan prepared for member approval before any live cancellation is attempted.';
-    displayName: 'Severance Plan (縁切り計画)';
+    description: 'A dry-run plan identifying which service ties are candidates for severance, prepared for member approval before any live cancellation occurs.';
+    displayName: 'Severance Plan';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -152,21 +164,32 @@ export interface SeverancePlan extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      auditReceipts: $ObjectMetadata.Link<AuditReceipt, true>;
       capabilityIssue: $ObjectMetadata.Link<CapabilityIssue, false>;
-      procedures: $ObjectMetadata.Link<CancellationProcedure, true>;
-      receipts: $ObjectMetadata.Link<AuditReceipt, true>;
-      serviceTie: $ObjectMetadata.Link<ServiceTie, false>;
+      coveredTies: $ObjectMetadata.Link<ServiceTie, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'planId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CandidateTieCount'
+       */
+      candidateTieCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,9 +205,27 @@ export interface SeverancePlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EstimatedSavings'
+       */
+      estimatedSavings: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GeneratedTimestamp'
+       */
+      generatedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,39 +235,21 @@ export interface SeverancePlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsDryRun'
+       *   display name: 'OntologyVerificationState'
        */
-      isDryRun: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IssueId'
+       *   display name: 'PlanStatus'
        */
-      issueId: $PropertyDef<'string', 'nullable', 'single'>;
+      planStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlanId'
+       *   display name: 'RepositoryAnchorId'
        */
-      planId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'RiskScore'
-       */
-      riskScore: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Status'
-       */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TieId'
-       */
-      tieId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -242,7 +265,7 @@ export interface SeverancePlan extends $ObjectTypeDefinition {
     };
     rid: 'ri.SeverancePlan';
     status: 'ACTIVE';
-    titleProperty: 'planId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -252,7 +275,7 @@ export const SeverancePlan = {
   type: 'object',
   apiName: 'SeverancePlan',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'planId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SeverancePlan',

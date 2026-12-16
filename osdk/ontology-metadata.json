@@ -2,7 +2,7 @@
   "actionTypes": {
     "approve-severance-plan": {
       "apiName": "approve-severance-plan",
-      "description": "Transitions a draft plan to approved status after member signature verification and Council gate clearance.",
+      "description": "Records member approval of a severance plan, transitioning its status from pending-approval to approved and enabling execution eligibility.",
       "displayName": "Approve Severance Plan",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "candidateTieCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "CandidateTieCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -26,6 +44,24 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "estimatedSavings": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "EstimatedSavings",
           "required": true,
           "typeClasses": []
         },
@@ -55,6 +91,15 @@
               }
             }
           }
+        },
+        "generatedTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "GeneratedTimestamp",
+          "required": false,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -91,57 +136,30 @@
             }
           }
         },
-        "isDryRun": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsDryRun",
-          "required": true,
-          "typeClasses": []
-        },
-        "issueId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "IssueId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "planId": {
+        "planStatus": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PlanId",
+          "displayName": "PlanStatus",
           "required": true,
           "typeClasses": []
         },
-        "riskScore": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "RiskScore",
-          "required": true,
-          "typeClasses": []
-        },
-        "status": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Status",
-          "required": true,
-          "typeClasses": []
-        },
-        "tieId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TieId",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -169,7 +187,7 @@
     },
     "execute-severance": {
       "apiName": "execute-severance",
-      "description": "Runs the approved plan's cancellation procedures against the target service ties, producing an audit receipt upon completion.",
+      "description": "Initiates the governed severance execution for an approved plan, enforcing member signature and Council gate requirements before any live cancellation.",
       "displayName": "Execute Severance",
       "operations": [
         {
@@ -178,6 +196,24 @@
         }
       ],
       "parameters": {
+        "candidateTieCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "CandidateTieCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -193,6 +229,24 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "estimatedSavings": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "EstimatedSavings",
           "required": true,
           "typeClasses": []
         },
@@ -222,6 +276,15 @@
               }
             }
           }
+        },
+        "generatedTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "GeneratedTimestamp",
+          "required": false,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -258,57 +321,30 @@
             }
           }
         },
-        "isDryRun": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsDryRun",
-          "required": true,
-          "typeClasses": []
-        },
-        "issueId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "IssueId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "planId": {
+        "planStatus": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PlanId",
+          "displayName": "PlanStatus",
           "required": true,
           "typeClasses": []
         },
-        "riskScore": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "RiskScore",
-          "required": true,
-          "typeClasses": []
-        },
-        "status": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Status",
-          "required": true,
-          "typeClasses": []
-        },
-        "tieId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TieId",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -336,7 +372,7 @@
     },
     "generate-dry-run-plan": {
       "apiName": "generate-dry-run-plan",
-      "description": "Creates a new severance plan in draft status with computed risk scores for the selected service ties, without executing any live cancellation.",
+      "description": "Analyzes a member's service ties and produces a dry-run severance plan identifying unused or redundant ties without executing any live cancellation.",
       "displayName": "Generate Dry-Run Plan",
       "operations": [
         {
@@ -345,6 +381,24 @@
         }
       ],
       "parameters": {
+        "candidateTieCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "CandidateTieCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -360,6 +414,191 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "estimatedSavings": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "EstimatedSavings",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "generatedTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "GeneratedTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "planStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PlanStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.generate-dry-run-plan",
+      "status": "ACTIVE"
+    },
+    "identify-unused-ties": {
+      "apiName": "identify-unused-ties",
+      "description": "Scans a member's service ties and flags those determined to be unused or redundant based on activity analysis and cost-benefit evaluation.",
+      "displayName": "Identify Unused Ties",
+      "operations": [
+        {
+          "objectTypeApiName": "ServiceTie",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -425,58 +664,67 @@
             }
           }
         },
-        "isDryRun": {
+        "isUnused": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsDryRun",
-          "required": true,
-          "typeClasses": []
-        },
-        "issueId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "IssueId",
+          "displayName": "IsUnused",
           "required": false,
           "typeClasses": []
         },
-        "planId": {
+        "lastActivityTimestamp": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "PlanId",
-          "required": true,
-          "typeClasses": []
-        },
-        "riskScore": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "RiskScore",
-          "required": true,
-          "typeClasses": []
-        },
-        "status": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Status",
-          "required": true,
-          "typeClasses": []
-        },
-        "tieId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TieId",
+          "displayName": "LastActivityTimestamp",
           "required": false,
+          "typeClasses": []
+        },
+        "monthlyCost": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "MonthlyCost",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "serviceProvider": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ServiceProvider",
+          "required": true,
+          "typeClasses": []
+        },
+        "tieType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TieType",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -498,20 +746,38 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.generate-dry-run-plan",
+      "rid": "ri.action.identify-unused-ties",
       "status": "ACTIVE"
     },
-    "identify-unused-ties": {
-      "apiName": "identify-unused-ties",
-      "description": "Scans the member's ledger to identify dormant accounts, unrecognized recurring charges, and unused subscriptions eligible for severance review.",
-      "displayName": "Identify Unused Ties",
+    "issue-executor-capability": {
+      "apiName": "issue-executor-capability",
+      "description": "Issues a scoped capability to an executor agent, defining whether it may perform read-only analysis, dry-run planning, or full execution.",
+      "displayName": "Issue Executor Capability",
       "operations": [
         {
-          "objectTypeApiName": "ServiceTie",
+          "objectTypeApiName": "CapabilityIssue",
           "type": "createObject"
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "capabilityScope": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CapabilityScope",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -527,6 +793,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -556,6 +831,15 @@
               }
             }
           }
+        },
+        "expiryTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ExpiryTimestamp",
+          "required": true,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -601,216 +885,31 @@
           "required": false,
           "typeClasses": []
         },
-        "lastSeenAt": {
+        "issuedTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastSeenAt",
+          "displayName": "IssuedTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "memberId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MemberId",
+          "displayName": "RepositoryAnchorId",
           "required": false,
-          "typeClasses": []
-        },
-        "monthlyCost": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "MonthlyCost",
-          "required": true,
-          "typeClasses": []
-        },
-        "providerName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ProviderName",
-          "required": true,
-          "typeClasses": []
-        },
-        "tieId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TieId",
-          "required": true,
-          "typeClasses": []
-        },
-        "tieType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TieType",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.identify-unused-ties",
-      "status": "ACTIVE"
-    },
-    "issue-executor-capability": {
-      "apiName": "issue-executor-capability",
-      "description": "Issues a time-bounded capability token to an authorized agent for performing scoped severance operations.",
-      "displayName": "Issue Executor Capability",
-      "operations": [
-        {
-          "objectTypeApiName": "CapabilityIssue",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "expiresAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ExpiresAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isRevoked": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsRevoked",
-          "required": false,
-          "typeClasses": []
-        },
-        "issueId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "IssueId",
-          "required": true,
-          "typeClasses": []
-        },
-        "issuedTo": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "IssuedTo",
-          "required": true,
-          "typeClasses": []
-        },
-        "scope": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Scope",
-          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -837,7 +936,7 @@
     },
     "verify-audit-receipt": {
       "apiName": "verify-audit-receipt",
-      "description": "Independently verifies the integrity and correctness of an audit receipt against the vault ledger and source datoms.",
+      "description": "Validates the tamper-evident digest of an audit receipt to confirm the integrity of the severance execution record.",
       "displayName": "Verify Audit Receipt",
       "operations": [
         {
@@ -846,6 +945,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -861,6 +969,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -890,6 +1007,15 @@
               }
             }
           }
+        },
+        "executionTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ExecutionTimestamp",
+          "required": true,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -926,58 +1052,31 @@
             }
           }
         },
-        "isVerified": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsVerified",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "issuedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "IssuedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "outcome": {
+        "receiptDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Outcome",
+          "displayName": "ReceiptDigest",
           "required": true,
           "typeClasses": []
         },
-        "planId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PlanId",
+          "displayName": "RepositoryAnchorId",
           "required": false,
-          "typeClasses": []
-        },
-        "receiptId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ReceiptId",
-          "required": true,
-          "typeClasses": []
-        },
-        "totalSavings": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "TotalSavings",
-          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -997,6 +1096,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "verificationStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "VerificationStatus",
+          "required": true,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.verify-audit-receipt",
@@ -1005,117 +1113,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-kaiyaku under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AuditReceipt": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1124,11 +1224,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "plan",
+          "apiName": "severancePlan",
           "cardinality": "ONE",
-          "displayName": "plan",
-          "foreignKeyPropertyApiName": "planId",
-          "linkTypeRid": "ri.SeverancePlan.plan-produces-receipt.AuditReceipt",
+          "displayName": "severancePlan",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SeverancePlan.severance-plan-produces-audit-receipt.AuditReceipt",
           "objectTypeApiName": "SeverancePlan",
           "status": "ACTIVE"
         }
@@ -1137,16 +1237,28 @@
         "aliases": [],
         "apiName": "AuditReceipt",
         "datasources": [],
-        "description": "An immutable ledger receipt recording the outcome of a severance execution or audit pass.",
-        "displayName": "Audit Receipt (監査領収書)",
+        "description": "An immutable audit record capturing the outcome of a severance execution, including verification status and tamper-evident digest.",
+        "displayName": "Audit Receipt",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "receiptId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AuditReceipt.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1171,12 +1283,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.AuditReceipt.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ExecutionMode",
             "rid": "ri.AuditReceipt.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ExecutionTimestamp",
+            "rid": "ri.AuditReceipt.executionTimestamp",
             "status": {
               "type": "active"
             },
@@ -1195,72 +1331,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isVerified": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsVerified",
-            "rid": "ri.AuditReceipt.isVerified",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "issuedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "IssuedAt",
-            "rid": "ri.AuditReceipt.issuedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "outcome": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Outcome",
-            "rid": "ri.AuditReceipt.outcome",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AuditReceipt.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "planId": {
+          "receiptDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PlanId",
-            "rid": "ri.AuditReceipt.planId",
+            "displayName": "ReceiptDigest",
+            "rid": "ri.AuditReceipt.receiptDigest",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "receiptId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReceiptId",
-            "rid": "ri.AuditReceipt.receiptId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "totalSavings": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "TotalSavings",
-            "rid": "ri.AuditReceipt.totalSavings",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AuditReceipt.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1290,18 +1390,30 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "verificationStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "VerificationStatus",
+            "rid": "ri.AuditReceipt.verificationStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.AuditReceipt",
         "status": "ACTIVE",
-        "titleProperty": "receiptId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "CancellationProcedure": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1310,12 +1422,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "plan",
+          "apiName": "serviceTie",
           "cardinality": "ONE",
-          "displayName": "plan",
-          "foreignKeyPropertyApiName": "planId",
-          "linkTypeRid": "ri.SeverancePlan.plan-uses-procedure.CancellationProcedure",
-          "objectTypeApiName": "SeverancePlan",
+          "displayName": "serviceTie",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ServiceTie.service-tie-has-cancellation-procedure.CancellationProcedure",
+          "objectTypeApiName": "ServiceTie",
           "status": "ACTIVE"
         }
       ],
@@ -1323,22 +1435,22 @@
         "aliases": [],
         "apiName": "CancellationProcedure",
         "datasources": [],
-        "description": "A reusable, versioned procedure template for severing a specific type of service tie.",
-        "displayName": "Cancellation Procedure (解約手順)",
+        "description": "A governed procedure record defining the safe steps required to sever a specific service tie, including required member signatures and Council gates.",
+        "displayName": "Cancellation Procedure",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "procedureId",
+        "primaryKey": "entityId",
         "properties": {
-          "applicableTieType": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ApplicableTieType",
-            "rid": "ri.CancellationProcedure.applicableTieType",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CancellationProcedure.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1369,6 +1481,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.CancellationProcedure.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1393,60 +1517,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isReversible": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsReversible",
-            "rid": "ri.CancellationProcedure.isReversible",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "planId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "PlanId",
-            "rid": "ri.CancellationProcedure.planId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "procedureId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ProcedureId",
-            "rid": "ri.CancellationProcedure.procedureId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "procedureName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ProcedureName",
-            "rid": "ri.CancellationProcedure.procedureName",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "stepCount": {
+          "maxRetryAttempts": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "StepCount",
-            "rid": "ri.CancellationProcedure.stepCount",
+            "displayName": "MaxRetryAttempts",
+            "rid": "ri.CancellationProcedure.maxRetryAttempts",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CancellationProcedure.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "procedureType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ProcedureType",
+            "rid": "ri.CancellationProcedure.procedureType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CancellationProcedure.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "requiresCouncilGate": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "RequiresCouncilGate",
+            "rid": "ri.CancellationProcedure.requiresCouncilGate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "requiresMemberSignature": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "RequiresMemberSignature",
+            "rid": "ri.CancellationProcedure.requiresMemberSignature",
             "status": {
               "type": "active"
             },
@@ -1480,14 +1616,14 @@
         },
         "rid": "ri.CancellationProcedure",
         "status": "ACTIVE",
-        "titleProperty": "procedureId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "CapabilityIssue": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1499,7 +1635,7 @@
           "apiName": "authorizedPlans",
           "cardinality": "MANY",
           "displayName": "authorizedPlans",
-          "linkTypeRid": "ri.CapabilityIssue.capability-authorizes-plan.SeverancePlan",
+          "linkTypeRid": "ri.CapabilityIssue.capability-issue-authorizes-severance-plan.SeverancePlan",
           "objectTypeApiName": "SeverancePlan",
           "status": "ACTIVE"
         }
@@ -1508,16 +1644,40 @@
         "aliases": [],
         "apiName": "CapabilityIssue",
         "datasources": [],
-        "description": "A governed capability token issued to an agent or executor for performing authorized severance operations.",
-        "displayName": "Capability Issue (能力発行)",
+        "description": "A record of a capability issued to an executor agent, governing what actions the agent is authorized to perform within the organism.",
+        "displayName": "Capability Issue",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "issueId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CapabilityIssue.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "capabilityScope": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CapabilityScope",
+            "rid": "ri.CapabilityIssue.capabilityScope",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1542,6 +1702,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.CapabilityIssue.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1554,12 +1726,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "expiresAt": {
+          "expiryTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "ExpiresAt",
-            "rid": "ri.CapabilityIssue.expiresAt",
+            "displayName": "ExpiryTimestamp",
+            "rid": "ri.CapabilityIssue.expiryTimestamp",
             "status": {
               "type": "active"
             },
@@ -1578,48 +1750,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isRevoked": {
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsRevoked",
-            "rid": "ri.CapabilityIssue.isRevoked",
+            "displayName": "IsActive",
+            "rid": "ri.CapabilityIssue.isActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "issueId": {
+          "issuedTimestamp": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "IssueId",
-            "rid": "ri.CapabilityIssue.issueId",
+            "displayName": "IssuedTimestamp",
+            "rid": "ri.CapabilityIssue.issuedTimestamp",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "issuedTo": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "IssuedTo",
-            "rid": "ri.CapabilityIssue.issuedTo",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CapabilityIssue.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "scope": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Scope",
-            "rid": "ri.CapabilityIssue.scope",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CapabilityIssue.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1653,14 +1825,14 @@
         },
         "rid": "ri.CapabilityIssue",
         "status": "ACTIVE",
-        "titleProperty": "issueId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "MemberAccount": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1675,28 +1847,58 @@
           "linkTypeRid": "ri.MemberAccount.member-has-service-tie.ServiceTie",
           "objectTypeApiName": "ServiceTie",
           "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kaiyaku-service-tie-severance-to-repository-anchor.MemberAccount",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kaiyaku-service-tie-severance-to-canonical-parent.MemberAccount",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
+          "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
         "apiName": "MemberAccount",
         "datasources": [],
-        "description": "The Tamaki organism member whose own-account service ties are subject to severance governance.",
-        "displayName": "Member Account (会員)",
+        "description": "A member's own-account identity record within the organism, serving as the root entity for all service-tie discovery and severance operations.",
+        "displayName": "Member Account",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "memberId",
+        "primaryKey": "entityId",
         "properties": {
-          "councilGateStatus": {
+          "accountStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CouncilGateStatus",
-            "rid": "ri.MemberAccount.councilGateStatus",
+            "displayName": "AccountStatus",
+            "rid": "ri.MemberAccount.accountStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MemberAccount.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1739,6 +1941,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.MemberAccount.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1763,36 +1977,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "memberId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MemberId",
-            "rid": "ri.MemberAccount.memberId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MemberAccount.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "registeredAt": {
+          "registrationTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "RegisteredAt",
-            "rid": "ri.MemberAccount.registeredAt",
+            "displayName": "RegistrationTimestamp",
+            "rid": "ri.MemberAccount.registrationTimestamp",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "signatureRequired": {
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MemberAccount.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "severanceEligible": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "SignatureRequired",
-            "rid": "ri.MemberAccount.signatureRequired",
+            "displayName": "SeveranceEligible",
+            "rid": "ri.MemberAccount.severanceEligible",
             "status": {
               "type": "active"
             },
@@ -1826,14 +2052,14 @@
         },
         "rid": "ri.MemberAccount",
         "status": "ACTIVE",
-        "titleProperty": "memberId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "ServiceTie": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1845,17 +2071,26 @@
           "apiName": "memberAccount",
           "cardinality": "ONE",
           "displayName": "memberAccount",
-          "foreignKeyPropertyApiName": "memberId",
+          "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.MemberAccount.member-has-service-tie.ServiceTie",
           "objectTypeApiName": "MemberAccount",
           "status": "ACTIVE"
         },
         {
-          "apiName": "coveringPlans",
-          "cardinality": "MANY",
-          "displayName": "coveringPlans",
-          "linkTypeRid": "ri.ServiceTie.service-tie-covered-by-plan.SeverancePlan",
+          "apiName": "severancePlan",
+          "cardinality": "ONE",
+          "displayName": "severancePlan",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SeverancePlan.severance-plan-covers-service-tie.ServiceTie",
           "objectTypeApiName": "SeverancePlan",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "cancellationProcedures",
+          "cardinality": "MANY",
+          "displayName": "cancellationProcedures",
+          "linkTypeRid": "ri.ServiceTie.service-tie-has-cancellation-procedure.CancellationProcedure",
+          "objectTypeApiName": "CancellationProcedure",
           "status": "ACTIVE"
         }
       ],
@@ -1863,16 +2098,28 @@
         "aliases": [],
         "apiName": "ServiceTie",
         "datasources": [],
-        "description": "A registered edge-primary ledger entry representing a member's active or dormant connection to an external service provider.",
-        "displayName": "Service Tie (縁)",
+        "description": "An edge-primary ledger record representing a specific service relationship (subscription, dormant account, card billing, SSO/payment dependency) between a member and an external se",
+        "displayName": "Service Tie",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "tieId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ServiceTie.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1891,6 +2138,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.ServiceTie.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.ServiceTie.entityId",
             "status": {
               "type": "active"
             },
@@ -1921,36 +2180,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "isUnused": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActive",
-            "rid": "ri.ServiceTie.isActive",
+            "displayName": "IsUnused",
+            "rid": "ri.ServiceTie.isUnused",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastSeenAt": {
+          "lastActivityTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastSeenAt",
-            "rid": "ri.ServiceTie.lastSeenAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "memberId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "MemberId",
-            "rid": "ri.ServiceTie.memberId",
+            "displayName": "LastActivityTimestamp",
+            "rid": "ri.ServiceTie.lastActivityTimestamp",
             "status": {
               "type": "active"
             },
@@ -1969,24 +2216,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "providerName": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProviderName",
-            "rid": "ri.ServiceTie.providerName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ServiceTie.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "tieId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TieId",
-            "rid": "ri.ServiceTie.tieId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ServiceTie.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "serviceProvider": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ServiceProvider",
+            "rid": "ri.ServiceTie.serviceProvider",
             "status": {
               "type": "active"
             },
@@ -2032,14 +2291,14 @@
         },
         "rid": "ri.ServiceTie",
         "status": "ACTIVE",
-        "titleProperty": "tieId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "SeverancePlan": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2048,27 +2307,18 @@
       },
       "linkTypes": [
         {
-          "apiName": "serviceTie",
-          "cardinality": "ONE",
-          "displayName": "serviceTie",
-          "foreignKeyPropertyApiName": "tieId",
-          "linkTypeRid": "ri.ServiceTie.service-tie-covered-by-plan.SeverancePlan",
+          "apiName": "coveredTies",
+          "cardinality": "MANY",
+          "displayName": "coveredTies",
+          "linkTypeRid": "ri.SeverancePlan.severance-plan-covers-service-tie.ServiceTie",
           "objectTypeApiName": "ServiceTie",
           "status": "ACTIVE"
         },
         {
-          "apiName": "procedures",
+          "apiName": "auditReceipts",
           "cardinality": "MANY",
-          "displayName": "procedures",
-          "linkTypeRid": "ri.SeverancePlan.plan-uses-procedure.CancellationProcedure",
-          "objectTypeApiName": "CancellationProcedure",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "receipts",
-          "cardinality": "MANY",
-          "displayName": "receipts",
-          "linkTypeRid": "ri.SeverancePlan.plan-produces-receipt.AuditReceipt",
+          "displayName": "auditReceipts",
+          "linkTypeRid": "ri.SeverancePlan.severance-plan-produces-audit-receipt.AuditReceipt",
           "objectTypeApiName": "AuditReceipt",
           "status": "ACTIVE"
         },
@@ -2076,8 +2326,8 @@
           "apiName": "capabilityIssue",
           "cardinality": "ONE",
           "displayName": "capabilityIssue",
-          "foreignKeyPropertyApiName": "issueId",
-          "linkTypeRid": "ri.CapabilityIssue.capability-authorizes-plan.SeverancePlan",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.CapabilityIssue.capability-issue-authorizes-severance-plan.SeverancePlan",
           "objectTypeApiName": "CapabilityIssue",
           "status": "ACTIVE"
         }
@@ -2086,16 +2336,40 @@
         "aliases": [],
         "apiName": "SeverancePlan",
         "datasources": [],
-        "description": "A dry-run execution plan prepared for member approval before any live cancellation is attempted.",
-        "displayName": "Severance Plan (縁切り計画)",
+        "description": "A dry-run plan identifying which service ties are candidates for severance, prepared for member approval before any live cancellation occurs.",
+        "displayName": "Severance Plan",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "planId",
+        "primaryKey": "entityId",
         "properties": {
+          "candidateTieCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "CandidateTieCount",
+            "rid": "ri.SeverancePlan.candidateTieCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SeverancePlan.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2120,12 +2394,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.SeverancePlan.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "estimatedSavings": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "EstimatedSavings",
+            "rid": "ri.SeverancePlan.estimatedSavings",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ExecutionMode",
             "rid": "ri.SeverancePlan.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "generatedTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "GeneratedTimestamp",
+            "rid": "ri.SeverancePlan.generatedTimestamp",
             "status": {
               "type": "active"
             },
@@ -2144,72 +2454,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isDryRun": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsDryRun",
-            "rid": "ri.SeverancePlan.isDryRun",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "issueId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "IssueId",
-            "rid": "ri.SeverancePlan.issueId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SeverancePlan.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "planId": {
+          "planStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PlanId",
-            "rid": "ri.SeverancePlan.planId",
+            "displayName": "PlanStatus",
+            "rid": "ri.SeverancePlan.planStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "riskScore": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "RiskScore",
-            "rid": "ri.SeverancePlan.riskScore",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "status": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Status",
-            "rid": "ri.SeverancePlan.status",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "tieId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "TieId",
-            "rid": "ri.SeverancePlan.tieId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SeverancePlan.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2243,57 +2517,179 @@
         },
         "rid": "ri.SeverancePlan",
         "status": "ACTIVE",
-        "titleProperty": "planId"
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kaiyakuServiceTieSeveranceGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "kaiyakuServiceTieSeveranceGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kaiyaku-service-tie-severance-to-repository-anchor.MemberAccount",
+          "objectTypeApiName": "MemberAccount",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kaiyakuServiceTieSeveranceDomainItems",
+          "cardinality": "MANY",
+          "displayName": "kaiyakuServiceTieSeveranceDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kaiyaku-service-tie-severance-to-canonical-parent.MemberAccount",
+          "objectTypeApiName": "MemberAccount",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiKaiyaku",
-    "description": "Governed ontology for identifying, planning, and executing member-approved service-tie severances (subscription cancellations, dormant accounts, unrecognized recurring charges) within the Tamaki-cente",
+    "description": "Governed ontology for member-approved, own-account-only service-tie identification and safe severance execution within the Tamaki-centered organism.",
     "displayName": "Kaiyaku Service-Tie Severance Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kaiyaku-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
